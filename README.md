@@ -1,68 +1,75 @@
 # Agenda Estudio
 
-Agenda Estudio es un prototipo web adaptable para organizar tareas académicas. Reúne en un solo lugar la tarea, la asignatura, la fecha de entrega y el estado.
+Agenda Estudio es un prototipo web adaptable para que estudiantes reúnan sus tareas académicas en un solo lugar. Cada tarea muestra su nombre, asignatura, fecha de entrega y estado.
 
-## Problema que aborda
+El proyecto aborda una situación cotidiana: cuando las tareas de distintos ramos quedan repartidas entre apuntes y plataformas, cuesta recordar qué falta y cuándo vence. El prototipo se concentra en un solo recorrido: agregar una tarea, encontrarla en la lista y marcarla como terminada.
 
-Las tareas de distintas asignaturas pueden quedar repartidas entre apuntes, mensajes y plataformas. Eso hace más difícil recordar qué falta y cuándo vence.
+## Funcionalidades
 
-## Recorrido principal
+- Muestra las tareas pendientes ordenadas por fecha y mantiene una lista de tareas terminadas.
+- Permite agregar una tarea con nombre, asignatura y fecha de entrega.
+- Permite alternar el estado entre pendiente y terminada.
+- Guarda los cambios en el almacenamiento local del navegador.
+- Se adapta a escritorio y móvil: las listas se muestran en columnas en pantallas amplias y en una sola columna en pantallas estrechas.
 
-1. Revisar las tareas pendientes por fecha.
-2. Agregar una tarea con nombre, asignatura y fecha de entrega.
-3. Marcarla como terminada o volver a dejarla pendiente.
+El primer uso muestra una tarea de ejemplo para que se entienda la organización de la lista. No hay cuentas ni sincronización entre dispositivos; los datos permanecen en el navegador usado.
 
-El prototipo se adapta a escritorio y móvil. En pantallas amplias, las tareas pendientes y terminadas aparecen en dos columnas; en pantallas estrechas se ordenan en una columna.
+## Tecnologías y estructura
 
-## Estructura del proyecto
+El proyecto usa HTML, CSS y JavaScript sin framework, dependencias externas ni proceso de compilación. Cada tecnología tiene una responsabilidad separada:
 
 ```text
 agenda-estudio/
-├── README.md   Descripción, alcance e instrucciones
-├── index.html  Estructura y contenido de la interfaz
-├── styles.css  Estilos, colores y diseño adaptable
-└── app.js      Datos, almacenamiento e interacciones
+├── README.md   Propósito, uso, estructura y decisiones del prototipo
+├── index.html  Contenido y estructura semántica de la interfaz
+├── styles.css  Colores, presentación, foco y diseño adaptable
+└── app.js      Validación, tareas, almacenamiento e interacciones
 ```
 
-El JavaScript se mantiene en un solo archivo porque el prototipo es pequeño y no usa un sistema de módulos ni herramientas de compilación. Sus funciones están agrupadas por tareas: almacenamiento, presentación, formulario e interacción. Así se puede abrir directamente sin instalar paquetes ni iniciar un servidor.
+El archivo JavaScript agrupa funciones pequeñas por responsabilidad: leer y guardar los datos, construir y ordenar las tarjetas, validar el formulario y cambiar el estado de una tarea. Se mantiene en un solo archivo porque el alcance actual es acotado y así el prototipo puede abrirse sin módulos ni herramientas adicionales.
 
-## Cómo abrirlo
+Al crear las tarjetas, los datos escritos por la persona se insertan como texto, no como código HTML. Las fechas se guardan en formato ISO (`AAAA-MM-DD`) y se presentan con el formato local del navegador.
 
-1. Descarga o clona el repositorio.
-2. Abre `index.html` en un navegador moderno.
-3. Usa **Agregar tarea** para registrar una nueva tarea.
-4. Activa **Marcar como terminada** para cambiar su estado.
+## Cómo abrir y usar
 
-Las tareas se guardan en el almacenamiento local del navegador. El prototipo inicia con una tarea de ejemplo para mostrar cómo se ve la lista. Si el navegador bloquea el almacenamiento local, las interacciones funcionan durante la sesión, pero los cambios no se conservarán al cerrar la página.
+1. En GitHub, descarga el repositorio con **Code → Download ZIP** y descomprime el archivo.
+2. Abre `index.html` en un navegador.
+3. Selecciona **Agregar tarea** y completa nombre, asignatura y fecha.
+4. Usa el botón de estado para pasar la tarea a Terminadas o devolverla a Pendientes.
+
+No es necesario instalar Node.js ni paquetes. Si el navegador impide guardar datos al abrir el archivo directamente, la página avisa que los cambios no se conservarán al cerrar; las interacciones siguen disponibles durante esa sesión.
 
 ## Decisiones de accesibilidad
 
-- Usa regiones y títulos semánticos, además de un enlace para saltar directamente al contenido.
-- Cada campo tiene una etiqueta visible y se usa el control nativo de fecha.
-- Los controles se pueden recorrer con teclado y muestran un indicador de foco visible.
-- Los estados se comunican con las palabras **Pendiente** y **Terminada**, además de apoyarse en color.
-- Los mensajes de estado y errores se exponen para tecnologías de asistencia.
-- El diseño se reorganiza en una columna para pantallas pequeñas y respeta la preferencia de movimiento reducido.
+- La página usa regiones y encabezados semánticos, además de un enlace para saltar al contenido.
+- Los campos tienen etiquetas visibles y usan controles HTML nativos, incluido el selector de fecha.
+- Los botones y campos se pueden recorrer con teclado; el foco se distingue visualmente.
+- Los estados se nombran con texto —**Pendiente** y **Terminada**— y también se distinguen por color.
+- Los cambios de estado y los errores del formulario se exponen como mensajes para tecnologías de asistencia.
+- El diseño se reorganiza para móvil y respeta la preferencia del navegador por movimiento reducido.
 
-### Contraste de color revisado
+### Contraste de color
 
-Los pares principales se calcularon con la fórmula de contraste de WCAG. WCAG 2.2 AA establece 4.5:1 para texto normal y 3:1 para texto grande; los elementos visuales necesarios para identificar controles o estados también requieren 3:1 frente a colores adyacentes.
+Los siguientes pares principales se calcularon con la fórmula de contraste de WCAG. WCAG 2.2 nivel AA requiere 4.5:1 para texto normal y 3:1 para texto grande. Los indicadores visuales necesarios para identificar componentes o estados requieren 3:1 frente a colores adyacentes.
 
-| Uso | Texto o señal | Fondo | Contraste |
+| Uso | Primer plano | Fondo | Contraste |
 |---|---|---|---:|
 | Texto principal | `#17302e` | `#f5f8f7` | 13.11:1 |
-| Botón principal | `#ffffff` | `#075c52` | 7.89:1 |
+| Texto secundario | `#465d59` | `#f5f8f7` | 6.62:1 |
+| Texto de botón principal | `#ffffff` | `#075c52` | 7.89:1 |
 | Estado pendiente | `#563d00` | `#fff4d6` | 9.29:1 |
 | Estado terminado | `#174b32` | `#e2f2e9` | 8.67:1 |
 | Indicador de foco | `#174fce` | `#f5f8f7` | 6.45:1 |
-| Borde del campo | `#839792` | `#ffffff` | 3.09:1 |
+| Borde de campo | `#839792` | `#ffffff` | 3.09:1 |
 | Borde de panel | `#748580` | `#f5f8f7` | 3.63:1 |
 
-Estos cálculos cubren las combinaciones indicadas, no constituyen una auditoría completa de accesibilidad.
+Los cálculos cubren estos pares, no todos los estados posibles ni todos los criterios WCAG. No equivalen a una certificación de conformidad.
 
-## Alcance y límites
+## Alcance y limitaciones
 
-Este es un prototipo inicial, no una aplicación publicada. No incluye cuentas, sincronización entre dispositivos ni eliminación de tareas. La propuesta aún debe revisarse con estudiantes, incluyendo personas que usan teclado y lectores de pantalla. El contraste calculado no reemplaza esa revisión ni comprueba por sí solo todos los criterios WCAG.
+Este trabajo corresponde a un prototipo inicial. No incluye eliminar tareas, cuentas, servidor ni sincronización. El diseño aún no se ha validado mediante pruebas con estudiantes o lectores de pantalla, y el repositorio no incluye pruebas automatizadas.
+
+La información guardada depende del navegador y perfil local: no aparece automáticamente en otros dispositivos. Si el almacenamiento local está bloqueado, la aplicación avisa que no podrá conservar los cambios al cerrar la página.
 
 ## Referencias
 
