@@ -1,5 +1,6 @@
 const STORAGE_KEY = "agenda-estudio-tareas-v1";
 const PREVIOUS_STORAGE_KEY = "paso-tareas-v1";
+
 const SAMPLE_TASK = {
   id: "tarea-ejemplo",
   name: "Leer capítulo 3 de Biología",
@@ -14,6 +15,7 @@ const elements = {
   cancelButton: document.querySelector("#cancel-form"),
   formPanel: document.querySelector("#task-form-panel"),
   form: document.querySelector("#task-form"),
+  submitButton: document.querySelector("#task-form button[type='submit']"),
   nameInput: document.querySelector("#task-name"),
   subjectInput: document.querySelector("#task-subject"),
   dateInput: document.querySelector("#task-date"),
@@ -26,15 +28,15 @@ const elements = {
 };
 
 let tasks = loadTasks();
+let editingTaskId = null;
 
-// Guarda tareas de forma local y conserva los datos de la primera versión, "Paso".
 function loadTasks() {
   try {
     let saved = localStorage.getItem(STORAGE_KEY);
 
-    // Conserva tareas guardadas con el nombre anterior del prototipo.
     if (saved === null) {
       saved = localStorage.getItem(PREVIOUS_STORAGE_KEY);
+
       if (saved !== null) {
         localStorage.setItem(STORAGE_KEY, saved);
         localStorage.removeItem(PREVIOUS_STORAGE_KEY);
@@ -59,7 +61,6 @@ function saveTasks() {
   }
 }
 
-// Los mensajes se muestran y anuncian sin sacar el foco del control actual.
 function announce(message) {
   elements.statusMessage.textContent = message;
 }
@@ -75,7 +76,20 @@ function formatDate(dateValue) {
   }).format(date);
 }
 
-// Construye cada tarea con texto plano para que los datos escritos no se interpreten como HTML.
+function focusTaskButton(taskId, buttonClass) {
+  const card = [...document.querySelectorAll(".task-card")].find(
+    (item) => item.dataset.taskId === taskId,
+  );
+
+  const button = card?.querySelector(buttonClass);
+
+  if (button) {
+    button.focus();
+  } else {
+    elements.addButton.focus();
+  }
+}
+
 function createTaskCard(task) {
   const item = document.createElement("li");
   item.className = "task-card";
@@ -86,6 +100,7 @@ function createTaskCard(task) {
   topLine.className = "task-topline";
 
   const textGroup = document.createElement("div");
+
   const subject = document.createElement("p");
   subject.className = "task-subject";
   subject.textContent = task.subject;
@@ -93,11 +108,13 @@ function createTaskCard(task) {
   const title = document.createElement("h3");
   title.className = "task-title";
   title.textContent = task.name;
+
   textGroup.append(subject, title);
 
   const badge = document.createElement("span");
   badge.className = "status-badge";
   badge.textContent = task.completed ? "Terminada" : "Pendiente";
+
   topLine.append(textGroup, badge);
 
   const date = document.createElement("p");
@@ -106,16 +123,36 @@ function createTaskCard(task) {
 
   const actions = document.createElement("div");
   actions.className = "task-actions";
+
   const toggleButton = document.createElement("button");
   toggleButton.className = "status-button";
   toggleButton.type = "button";
   toggleButton.textContent = task.completed
     ? "Marcar como pendiente"
     : "Marcar como terminada";
+
   toggleButton.addEventListener("click", () => toggleTask(task.id));
-  actions.append(toggleButton);
+
+  const editButton = document.createElement("button");
+  editButton.className = "edit-button";
+  editButton.type = "button";
+  editButton.textContent = "Editar";
+  editButton.setAttribute("aria-label", `Editar tarea: ${task.name}`);
+
+  editButton.addEventListener("click", () => editTask(task.id));
+
+  const deleteButton = document.createElement("button");
+  deleteButton.className = "delete-button";
+  deleteButton.type = "button";
+  deleteButton.textContent = "Eliminar";
+  deleteButton.setAttribute("aria-label", `Eliminar tarea: ${task.name}`);
+
+  deleteButton.addEventListener("click", () => deleteTask(task.id));
+
+  actions.append(toggleButton, editButton, deleteButton);
 
   item.append(topLine, date, actions);
+
   return item;
 }
 
@@ -123,18 +160,23 @@ function renderTasks() {
   elements.pendingList.replaceChildren();
   elements.completedList.replaceChildren();
 
-  const ordered = [...tasks].sort((first, second) => first.dueDate.localeCompare(second.dueDate));
+  const ordered = [...tasks].sort((first, second) =>
+    first.dueDate.localeCompare(second.dueDate),
+  );
+
   const pending = ordered.filter((task) => !task.completed);
   const completed = ordered.filter((task) => task.completed);
 
   pending.forEach((task) => elements.pendingList.append(createTaskCard(task)));
-  completed.forEach((task) => elements.completedList.append(createTaskCard(task)));
+
+  completed.forEach((task) =>
+    elements.completedList.append(createTaskCard(task)),
+  );
 
   elements.pendingEmpty.hidden = pending.length > 0;
   elements.completedEmpty.hidden = completed.length > 0;
 }
 
-// Mantiene el foco al abrir y cerrar el formulario.
 function setFormOpen(isOpen) {
   elements.formPanel.hidden = !isOpen;
   elements.addButton.setAttribute("aria-expanded", String(isOpen));
@@ -149,6 +191,7 @@ function setFormOpen(isOpen) {
 function showFormError(message, field) {
   elements.formError.textContent = message;
   elements.formError.hidden = false;
+
   field.setAttribute("aria-invalid", "true");
   field.focus();
 }
@@ -156,12 +199,70 @@ function showFormError(message, field) {
 function clearFormError() {
   elements.formError.textContent = "";
   elements.formError.hidden = true;
-  [elements.nameInput, elements.subjectInput, elements.dateInput].forEach((field) => {
-    field.removeAttribute("aria-invalid");
-  });
+
+  [elements.nameInput, elements.subjectInput, elements.dateInput].forEach(
+    (field) => {
+      field.removeAttribute("aria-invalid");
+    },
+  );
 }
 
-// Valida y agrega una tarea nueva.
+function resetFormMode() {
+  editingTaskId = null;
+  elements.submitButton.textContent = "Guardar tarea";
+}
+
+function editTask(taskId) {
+  const task = tasks.find((item) => item.id === taskId);
+
+  if (!task) return;
+
+  editingTaskId = taskId;
+
+  elements.nameInput.value = task.name;
+  elements.subjectInput.value = task.subject;
+  elements.dateInput.value = task.dueDate;
+
+  clearFormError();
+
+  elements.submitButton.textContent = "Guardar cambios";
+
+  setFormOpen(true);
+  announce(`Editando tarea: ${task.name}.`);
+}
+
+function deleteTask(taskId) {
+  const task = tasks.find((item) => item.id === taskId);
+
+  if (!task) return;
+
+  const confirmed = window.confirm(
+    `¿Estás seguro de que deseas eliminar la tarea "${task.name}"?`,
+  );
+
+  if (!confirmed) return;
+
+  tasks = tasks.filter((item) => item.id !== taskId);
+
+  const wasSaved = saveTasks();
+
+  renderTasks();
+
+  announce(
+    wasSaved
+      ? `Tarea eliminada: ${task.name}.`
+      : `Tarea eliminada: ${task.name}. No se pudo guardar el cambio en este navegador.`,
+  );
+
+  const firstCard = document.querySelector(".task-card");
+
+  if (firstCard) {
+    firstCard.querySelector("button")?.focus();
+  } else {
+    elements.addButton.focus();
+  }
+}
+
 function addTask(event) {
   event.preventDefault();
   clearFormError();
@@ -185,6 +286,37 @@ function addTask(event) {
     return;
   }
 
+  // Si estamos editando, actualizamos la tarea existente.
+  if (editingTaskId !== null) {
+    const task = tasks.find((item) => item.id === editingTaskId);
+
+    if (!task) {
+      resetFormMode();
+      return;
+    }
+
+    task.name = name;
+    task.subject = subject;
+    task.dueDate = dueDate;
+
+    const taskId = task.id;
+    const wasSaved = saveTasks();
+
+    renderTasks();
+    elements.form.reset();
+    resetFormMode();
+
+    announce(
+      wasSaved
+        ? `Cambios guardados: ${name}.`
+        : `Cambios realizados en ${name}, pero no se pudieron guardar en este navegador.`,
+    );
+
+    focusTaskButton(taskId, ".edit-button");
+    return;
+  }
+
+  // Si no estamos editando, creamos una tarea nueva.
   const task = {
     id: globalThis.crypto?.randomUUID?.() ?? `tarea-${Date.now()}`,
     name,
@@ -194,45 +326,57 @@ function addTask(event) {
   };
 
   tasks.push(task);
+
   const wasSaved = saveTasks();
+
   renderTasks();
   elements.form.reset();
+
   announce(
     wasSaved
       ? `Tarea guardada: ${name}.`
       : `Tarea agregada: ${name}. No se pudo guardar en este navegador.`,
   );
+
   elements.nameInput.focus();
 }
 
-// Cambia el estado y devuelve el foco al control después de mover la tarea de lista.
 function toggleTask(taskId) {
   const task = tasks.find((item) => item.id === taskId);
+
   if (!task) return;
 
   task.completed = !task.completed;
+
   const wasSaved = saveTasks();
+
   renderTasks();
+
   const statusText = task.completed ? "terminada" : "pendiente";
+
   announce(
     wasSaved
       ? `Tarea marcada como ${statusText}: ${task.name}.`
       : `Tarea marcada como ${statusText}: ${task.name}. No se pudo guardar en este navegador.`,
   );
 
-  const updatedButton = [...document.querySelectorAll(".task-card")]
-    .find((card) => card.dataset.taskId === taskId)
-    ?.querySelector(".status-button");
-  updatedButton?.focus();
+  focusTaskButton(taskId, ".status-button");
 }
 
-// Conecta controles y muestra el estado inicial.
-elements.addButton.addEventListener("click", () => setFormOpen(true));
+elements.addButton.addEventListener("click", () => {
+  resetFormMode();
+  elements.form.reset();
+  clearFormError();
+  setFormOpen(true);
+});
+
 elements.cancelButton.addEventListener("click", () => {
   clearFormError();
   elements.form.reset();
+  resetFormMode();
   setFormOpen(false);
 });
+
 elements.form.addEventListener("submit", addTask);
 elements.form.addEventListener("input", clearFormError);
 

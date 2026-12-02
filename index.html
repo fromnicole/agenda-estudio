@@ -1,95 +1,155 @@
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f8f7">
-  <title>Agenda Estudio | Organizador académico</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7f7" />
+    <title>Agenda Estudio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#contenido" aria-label="Agenda Estudio, inicio">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>Agenda Estudio</span>
-      </a>
-      <p class="header-note">Organiza tus tareas, paso a paso</p>
-    </div>
-  </header>
-
-  <main id="contenido" class="page-shell">
-    <section class="intro" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow">ORGANIZADOR ACADÉMICO</p>
-        <h1 id="page-title">Mis tareas</h1>
-        <p class="intro-copy">Revisa tus pendientes y sus fechas de entrega en un solo lugar.</p>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#contenido" aria-label="Agenda Estudio, inicio">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span>Agenda Estudio</span>
+        </a>
       </div>
-      <button class="button button-primary" id="show-form" type="button" aria-expanded="false" aria-controls="task-form-panel">
-        <span aria-hidden="true" class="plus">+</span>
-        Agregar tarea
-      </button>
-    </section>
+    </header>
 
-    <section class="form-panel" id="task-form-panel" aria-labelledby="form-title" hidden>
-      <div class="panel-heading">
+    <main id="contenido" class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
         <div>
-          <p class="eyebrow">NUEVA TAREA</p>
-          <h2 id="form-title">Agregar una tarea</h2>
+          <h1 id="page-title">Mis tareas</h1>
         </div>
-        <button class="button button-quiet" id="cancel-form" type="button">Cancelar</button>
+
+        <button
+          class="button button-primary"
+          id="show-form"
+          type="button"
+          aria-expanded="false"
+          aria-controls="task-form-panel"
+        >
+          <span aria-hidden="true" class="plus">+</span>
+          Agregar tarea
+        </button>
+      </section>
+
+      <section
+        class="form-panel"
+        id="task-form-panel"
+        aria-labelledby="form-title"
+        hidden
+      >
+        <div class="panel-heading">
+          <div>
+            <h2 id="form-title">Agregar una tarea</h2>
+          </div>
+          <button class="button button-quiet" id="cancel-form" type="button">
+            Cancelar
+          </button>
+        </div>
+
+        <form id="task-form">
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label for="task-name"
+                >Nombre de la tarea <span aria-hidden="true">*</span></label
+              >
+              <input
+                id="task-name"
+                name="taskName"
+                type="text"
+                autocomplete="off"
+                aria-describedby="form-error"
+                required
+                maxlength="100"
+              />
+            </div>
+
+            <div class="field">
+              <label for="task-subject"
+                >Asignatura <span aria-hidden="true">*</span></label
+              >
+              <input
+                id="task-subject"
+                name="subject"
+                type="text"
+                autocomplete="off"
+                aria-describedby="form-error"
+                required
+                maxlength="60"
+              />
+            </div>
+
+            <div class="field">
+              <label for="task-date"
+                >Fecha de entrega <span aria-hidden="true">*</span></label
+              >
+              <input
+                id="task-date"
+                name="dueDate"
+                type="date"
+                aria-describedby="form-error"
+                required
+              />
+            </div>
+          </div>
+
+          <p class="required-note">* Campo obligatorio</p>
+
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">
+              Guardar tarea
+            </button>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <p
+        class="status-message"
+        id="status-message"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></p>
+
+      <div class="task-columns">
+        <section class="task-section" aria-labelledby="pending-title">
+          <div class="section-heading">
+            <h2 id="pending-title">Pendientes</h2>
+            <span class="section-hint">Por fecha de entrega</span>
+          </div>
+
+          <ul class="task-list" id="pending-list"></ul>
+          <p class="empty-state" id="pending-empty" hidden>
+            No tienes tareas pendientes.
+          </p>
+        </section>
+
+        <section
+          class="task-section completed-section"
+          aria-labelledby="completed-title"
+        >
+          <div class="section-heading">
+            <h2 id="completed-title">Terminadas</h2>
+          </div>
+
+          <ul class="task-list" id="completed-list"></ul>
+          <p class="empty-state" id="completed-empty" hidden>
+            Aquí aparecerán las tareas que marques como terminadas.
+          </p>
+        </section>
       </div>
+    </main>
 
-      <form id="task-form">
-        <div class="form-grid">
-          <div class="field field-wide">
-            <label for="task-name">Nombre de la tarea <span aria-hidden="true">*</span></label>
-            <input id="task-name" name="taskName" type="text" autocomplete="off" aria-describedby="form-error" required maxlength="100">
-          </div>
-          <div class="field">
-            <label for="task-subject">Asignatura <span aria-hidden="true">*</span></label>
-            <input id="task-subject" name="subject" type="text" autocomplete="off" aria-describedby="form-error" required maxlength="60">
-          </div>
-          <div class="field">
-            <label for="task-date">Fecha de entrega <span aria-hidden="true">*</span></label>
-            <input id="task-date" name="dueDate" type="date" aria-describedby="form-error" required>
-          </div>
-        </div>
-        <p class="required-note">* Campo obligatorio</p>
-        <div class="form-actions">
-          <button class="button button-primary" type="submit">Guardar tarea</button>
-        </div>
-        <p class="form-error" id="form-error" role="alert" hidden></p>
-      </form>
-    </section>
-
-    <p class="status-message" id="status-message" role="status" aria-live="polite" aria-atomic="true"></p>
-
-    <div class="task-columns">
-      <section class="task-section" aria-labelledby="pending-title">
-        <div class="section-heading">
-          <h2 id="pending-title">Pendientes</h2>
-          <span class="section-hint">Por fecha de entrega</span>
-        </div>
-        <ul class="task-list" id="pending-list"></ul>
-        <p class="empty-state" id="pending-empty" hidden>No tienes tareas pendientes.</p>
-      </section>
-
-      <section class="task-section completed-section" aria-labelledby="completed-title">
-        <div class="section-heading">
-          <h2 id="completed-title">Terminadas</h2>
-        </div>
-        <ul class="task-list" id="completed-list"></ul>
-        <p class="empty-state" id="completed-empty" hidden>Aquí aparecerán las tareas que marques como terminadas.</p>
-      </section>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <p>Agenda Estudio guarda tus tareas en este navegador.</p>
-  </footer>
-</body>
+    <footer class="site-footer">
+      <p>Agenda Estudio guarda tus tareas en este navegador.</p>
+    </footer>
+  </body>
 </html>
