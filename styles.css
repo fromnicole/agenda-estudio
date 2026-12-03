@@ -97,10 +97,21 @@ button {
 }
 
 .header-inner,
-.page-shell,
-.site-footer {
+.page-shell {
   width: min(100% - 2rem, 66rem);
   margin-inline: auto;
+}
+
+.header-inner {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page-shell {
+  padding-block: clamp(2rem, 5vw, 3.75rem) 3rem;
 }
 
 .header-inner {
@@ -519,7 +530,10 @@ h4 {
 }
 
 .site-footer {
-  padding-block: 0 2rem;
+  width: min(100% - 2rem, 66rem);
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
+  text-align: center;
   color: var(--muted);
   font-size: 0.875rem;
 }
