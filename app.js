@@ -312,7 +312,7 @@ function addTask(event) {
         : `Cambios realizados en ${name}, pero no se pudieron guardar en este navegador.`,
     );
 
-    focusTaskButton(taskId, ".edit-button");
+    setFormOpen(false);
     return;
   }
 
