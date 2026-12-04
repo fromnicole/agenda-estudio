@@ -338,7 +338,7 @@ function addTask(event) {
       : `Tarea agregada: ${name}. No se pudo guardar en este navegador.`,
   );
 
-  elements.nameInput.focus();
+  setFormOpen(false);
 }
 
 function toggleTask(taskId) {
