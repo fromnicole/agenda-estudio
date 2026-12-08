@@ -1,31 +1,33 @@
 :root {
   color-scheme: light;
 
-  /* Colores principales */
-  --ink: #1c302e;
-  --muted: #4c615d;
-  --subtle: #637571;
+  /* Texto */
+  --ink: #263b32;
+  --muted: #465d51;
+  --subtle: #5d7166;
 
   /* Superficies */
-  --page: #f5f7f7;
-  --surface: #ffffff;
-  --line: #cbd6d2;
+  --page: #e5eae3;
+  --surface: #edf1e9;
+  --surface-raised: #f3f5ee;
+  --line: #c6d1c5;
 
-  /* Color de identidad */
-  --accent: #145c55;
-  --accent-hover: #104a45;
+  /* Identidad */
+  --accent: #365f4d;
+  --accent-hover: #294b3c;
   --accent-ink: #ffffff;
-  --accent-soft: #e8f2f0;
+  --accent-soft: #dce8de;
 
   /* Estados */
-  --pending-bg: #fff3d6;
-  --pending-ink: #624600;
-  --done-bg: #e5f2ea;
-  --done-ink: #24543a;
+  --pending-bg: #eee7d7;
+  --pending-ink: #62512f;
+  --done-bg: #dce9dd;
+  --done-ink: #365b40;
 
   /* Otros */
-  --danger: #963b35;
-  --focus: #174fce;
+  --danger: #914943;
+  --danger-soft: #f1e4e1;
+  --focus: #245caa;
   --radius: 14px;
 
   font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
@@ -48,8 +50,8 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-size: 1rem;
-  line-height: 1.55;
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }
 
 button,
@@ -79,7 +81,7 @@ button {
   transform: translateY(-180%);
   border-radius: 8px;
   background: var(--ink);
-  color: white;
+  color: #ffffff;
   font-weight: 700;
 }
 
@@ -93,7 +95,7 @@ button {
 
 .site-header {
   border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  background: #dce5dc;
 }
 
 .header-inner,
@@ -103,19 +105,7 @@ button {
 }
 
 .header-inner {
-  min-height: 4.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.page-shell {
-  padding-block: clamp(2rem, 5vw, 3.75rem) 3rem;
-}
-
-.header-inner {
-  min-height: 4.5rem;
+  min-height: 4.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -128,25 +118,25 @@ button {
   gap: 0.65rem;
   color: var(--ink);
   text-decoration: none;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 800;
 }
 
 .brand-mark {
   display: grid;
-  width: 2rem;
-  height: 2rem;
+  width: 2.4rem;
+  height: 2.4rem;
   place-items: center;
   border-radius: 9px;
   background: var(--accent);
-  color: white;
-  font-size: 1rem;
+  color: #ffffff;
+  font-size: 1.15rem;
 }
 
 .header-note {
   margin: 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 /* ========================================
@@ -163,14 +153,6 @@ button {
   justify-content: space-between;
   gap: 1.5rem;
   margin-bottom: 2rem;
-}
-
-.eyebrow {
-  margin: 0 0 0.4rem;
-  color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
 }
 
 h1,
@@ -190,26 +172,33 @@ h4 {
 
 h1 {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 2.7rem);
+  color: var(--ink);
+  font-size: clamp(2.2rem, 4vw, 2.8rem);
   letter-spacing: -0.035em;
 }
 
 h2 {
-  font-size: 1.4rem;
+  color: var(--ink);
+  font-size: 1.6rem;
 }
 
 h3 {
-  font-size: 1.2rem;
+  color: var(--ink);
+  font-size: 1.3rem;
 }
 
 h4 {
-  font-size: 1.05rem;
+  color: var(--ink);
+  font-size: 1.1rem;
 }
+
+/* Orientación inicial */
 
 .intro-copy {
   max-width: 42rem;
-  margin: 0.75rem 0 0;
+  margin: 0.65rem 0 0;
   color: var(--muted);
+  font-size: 1.1rem;
 }
 
 /* ========================================
@@ -217,16 +206,17 @@ h4 {
 ======================================== */
 
 .button {
-  min-height: 2.9rem;
+  min-height: 3.5rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1rem;
-  border: 2px solid transparent;
-  border-radius: 9px;
+  gap: 0.55rem;
+  padding: 0.85rem 1.35rem;
+  border: 1.5px solid transparent;
+  border-radius: 11px;
+  font-size: 1.05rem;
   font-weight: 750;
-  line-height: 1.25;
+  line-height: 1.3;
   text-align: center;
   transition:
     background-color 120ms ease,
@@ -243,17 +233,17 @@ h4 {
 }
 
 .button-quiet {
-  border-color: var(--line);
-  background: var(--surface);
+  border-color: #bdcbbf;
+  background: #e3e9e1;
   color: var(--ink);
 }
 
 .button-quiet:hover {
-  background: var(--accent-soft);
+  background: #d6e0d6;
 }
 
 .plus {
-  font-size: 1.3rem;
+  font-size: 1.45rem;
   line-height: 1;
 }
 
@@ -263,11 +253,11 @@ h4 {
 
 .form-panel {
   margin-bottom: 1.5rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
-  border: 1px solid var(--line);
+  padding: clamp(1.4rem, 3vw, 1.9rem);
+  border: 1px solid #c3d0c3;
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 0 5px 18px rgb(23 48 46 / 5%);
+  box-shadow: 0 4px 14px rgb(38 59 50 / 7%);
 }
 
 .panel-heading,
@@ -279,23 +269,32 @@ h4 {
 }
 
 .panel-heading {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.4rem;
 }
 
-.panel-heading .eyebrow {
-  margin-bottom: 0.25rem;
+.panel-heading h2,
+.section-heading h2 {
+  margin: 0;
+}
+
+/* Orientación del formulario */
+
+.form-guidance {
+  margin: -0.5rem 0 1.2rem;
+  color: var(--muted);
+  font-size: 1.05rem;
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.3rem;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.55rem;
 }
 
 .field-wide {
@@ -304,7 +303,8 @@ h4 {
 
 .field label {
   color: var(--ink);
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 750;
 }
 
 .field label span {
@@ -313,12 +313,17 @@ h4 {
 
 .field input {
   width: 100%;
-  min-height: 2.9rem;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid #839792;
-  border-radius: 8px;
-  background: white;
+  min-height: 3.5rem;
+  padding: 0.8rem 0.95rem;
+  border: 1.5px solid #9eafa1;
+  border-radius: 9px;
+  background: #f7f8f2;
   color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.field input::placeholder {
+  color: #687a6d;
 }
 
 .field input:focus-visible {
@@ -327,28 +332,49 @@ h4 {
 }
 
 .required-note {
-  margin: 0.75rem 0 0;
+  margin: 0.9rem 0 0;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .form-actions {
   display: flex;
   justify-content: flex-end;
-  margin-top: 1rem;
+  gap: 0.75rem;
+  margin-top: 1.3rem;
 }
 
 .form-error {
   margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d8b8b1;
+  border-radius: 9px;
+  background: var(--danger-soft);
   color: var(--danger);
   font-weight: 700;
 }
 
+/* ========================================
+   MENSAJES DE CONFIRMACIÓN
+======================================== */
+
 .status-message {
-  min-height: 1.65rem;
-  margin: 0 0 0.75rem;
-  color: var(--accent);
+  min-height: 0;
+  margin: 0 0 1.2rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid #b9cbbd;
+  border-left: 5px solid var(--accent);
+  border-radius: 9px;
+  background: #e1ebe1;
+  color: #294b3b;
+  font-size: 1.05rem;
   font-weight: 700;
+}
+
+.status-message:empty {
+  padding: 0;
+  border: 0;
+  margin: 0;
 }
 
 /* ========================================
@@ -357,39 +383,49 @@ h4 {
 
 .task-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.3rem;
 }
 
 .task-section {
   min-width: 0;
-  padding: 1.25rem;
-  border: 1px solid var(--line);
+  padding: 1.5rem;
+  border: 1px solid #bdcbbb;
   border-radius: var(--radius);
-  background: var(--surface);
+  background: #f5f6ef;
+  box-shadow: 0 5px 16px rgb(38 59 50 / 9%);
 }
 
 .section-heading {
-  min-height: 2.5rem;
-  margin-bottom: 1rem;
+  min-height: 2.8rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid #cbd5c9;
+}
+
+.section-heading h2 {
+  font-size: 1.55rem;
+}
+
+/* Descripción de las secciones */
+
+.section-description {
+  margin: -0.4rem 0 1rem;
+  color: var(--muted);
+  font-size: 1rem;
 }
 
 .section-hint {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.95rem;
 }
 
 .task-list {
   display: grid;
-  gap: 0.85rem;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.panel-heading h2,
-.section-heading h2 {
-  margin: 0;
 }
 
 /* ========================================
@@ -397,16 +433,16 @@ h4 {
 ======================================== */
 
 .task-card {
-  padding: 1.35rem;
-  border: 1px solid var(--line);
-  border-left: 4px solid #b7791f;
+  padding: 1.5rem;
+  border: 1px solid #d0d8cd;
+  border-left: 5px solid #a18b61;
   border-radius: 12px;
-  background: #fffcf4;
+  background: #f3f5ed;
 }
 
 .task-card[data-status="terminada"] {
-  border-left-color: #39805a;
-  background: #f4faf6;
+  border-left-color: #668b70;
+  background: #f3f5ed;
 }
 
 .task-topline {
@@ -417,27 +453,28 @@ h4 {
 }
 
 .task-subject {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.45rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .task-title {
   margin: 0;
   color: var(--ink);
-  font-size: 1.2rem;
+  font-size: 1.4rem;
+  font-weight: 750;
   line-height: 1.4;
 }
 
 .status-badge {
   flex: 0 0 auto;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
   background: var(--pending-bg);
   color: var(--pending-ink);
-  font-size: 0.75rem;
-  font-weight: 800;
+  font-size: 0.9rem;
+  font-weight: 750;
 }
 
 .task-card[data-status="terminada"] .status-badge {
@@ -446,8 +483,10 @@ h4 {
 }
 
 .task-date {
-  margin: 0.8rem 0 1rem;
+  margin: 0.9rem 0 1.2rem;
   color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 550;
 }
 
 /* ========================================
@@ -458,18 +497,17 @@ h4 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .task-actions button {
-  min-height: 2.65rem;
-  padding: 0.55rem 0.85rem;
+  min-height: 3.2rem;
+  padding: 0.75rem 1.05rem;
   border: 1px solid transparent;
-  border-radius: 8px;
-  background: white;
+  border-radius: 9px;
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 750;
   cursor: pointer;
   transition:
     background-color 120ms ease,
@@ -479,35 +517,37 @@ h4 {
 /* Cambiar estado */
 
 .status-button {
-  border-color: var(--accent) !important;
-  color: var(--accent);
+  border-color: #b8cbbb !important;
+  background: #e1ebe2 !important;
+  color: #315943;
 }
 
 .status-button:hover {
-  background: var(--accent-soft);
+  background: #d2e2d4 !important;
 }
 
 /* Editar */
 
 .edit-button {
-  border-color: var(--line) !important;
-  background: #e8efed;
-  color: var(--ink);
+  border-color: #c7d1c8 !important;
+  background: #e7ece5 !important;
+  color: #344b3e;
 }
 
 .edit-button:hover {
-  background: #dce7e3;
+  background: #d9e2d9 !important;
 }
 
 /* Eliminar */
 
 .delete-button {
-  border-color: #d8b9b5 !important;
+  border-color: #dfc5bf !important;
+  background: #f2e8e4 !important;
   color: var(--danger);
 }
 
 .delete-button:hover {
-  background: #fbefed;
+  background: #ead9d4 !important;
 }
 
 /* Foco visible */
@@ -523,10 +563,12 @@ h4 {
 
 .empty-state {
   margin: 0;
-  padding: 1rem;
-  border-radius: 8px;
-  background: #f4f8f6;
+  padding: 1.2rem;
+  border: 1px dashed #b9c8ba;
+  border-radius: 9px;
+  background: #e4ebe2;
   color: var(--muted);
+  font-size: 1rem;
 }
 
 .site-footer {
@@ -535,7 +577,7 @@ h4 {
   padding: 1rem 0 2rem;
   text-align: center;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.95rem;
 }
 
 .site-footer p {
@@ -586,17 +628,25 @@ h4 {
 
 @media (max-width: 480px) {
   .header-inner {
-    min-height: 3.75rem;
+    min-height: 3.9rem;
+  }
+
+  .brand {
+    font-size: 1.15rem;
   }
 
   .header-note {
     max-width: 10rem;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     text-align: right;
   }
 
   .page-shell {
     padding-top: 1.75rem;
+  }
+
+  h1 {
+    font-size: 2.1rem;
   }
 
   .panel-heading {
@@ -611,12 +661,21 @@ h4 {
     grid-column: auto;
   }
 
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
   .form-actions .button {
     width: 100%;
   }
 
   .task-section {
-    padding: 1rem;
+    padding: 1.1rem;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .task-topline {
@@ -629,15 +688,28 @@ h4 {
 
   .task-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    align-items: stretch;
   }
 
   .task-actions .status-button {
     grid-column: 1 / -1;
   }
 
+  .task-actions .edit-button,
+  .task-actions .delete-button {
+    grid-column: auto;
+  }
+
   .task-actions button {
     width: 100%;
+    min-height: 3.3rem;
+    font-size: 0.98rem;
+  }
+
+  .button {
+    min-height: 3.5rem;
   }
 }
 

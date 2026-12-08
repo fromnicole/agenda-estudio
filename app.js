@@ -16,6 +16,7 @@ const elements = {
   formPanel: document.querySelector("#task-form-panel"),
   form: document.querySelector("#task-form"),
   submitButton: document.querySelector("#task-form button[type='submit']"),
+  formTitle: document.querySelector("#form-title"),
   nameInput: document.querySelector("#task-name"),
   subjectInput: document.querySelector("#task-subject"),
   dateInput: document.querySelector("#task-date"),
@@ -210,6 +211,7 @@ function clearFormError() {
 function resetFormMode() {
   editingTaskId = null;
   elements.submitButton.textContent = "Guardar tarea";
+  elements.formTitle.textContent = "Editar tarea";
 }
 
 function editTask(taskId) {
@@ -226,6 +228,7 @@ function editTask(taskId) {
   clearFormError();
 
   elements.submitButton.textContent = "Guardar cambios";
+  elements.formTitle.textContent = "Editar tarea";
 
   setFormOpen(true);
   announce(`Editando tarea: ${task.name}.`);
@@ -313,6 +316,7 @@ function addTask(event) {
     );
 
     setFormOpen(false);
+    focusTaskButton(taskId, ".edit-button");
     return;
   }
 
