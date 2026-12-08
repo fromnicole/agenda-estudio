@@ -211,7 +211,7 @@ function clearFormError() {
 function resetFormMode() {
   editingTaskId = null;
   elements.submitButton.textContent = "Guardar tarea";
-  elements.formTitle.textContent = "Editar tarea";
+  elements.formTitle.textContent = "Agregar una tarea";
 }
 
 function editTask(taskId) {
